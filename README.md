@@ -6,7 +6,7 @@ A MATLAB App Designer application for five numerical methods topics. The Vietnam
 
 ## Run the app
 
-1. Extract `CK_LuongHaiLong.zip` from the [v1.0.0 release](../../releases/tag/v1.0.0) and open the extracted folder in MATLAB. If you clone this repository, open the `matlab` folder instead.
+1. Extract `CK_LuongHaiLong.zip` from the [v1.0.0 release](https://github.com/lhlizdabezt/ThucHanhPhuongPhapTinh-DoAn2026-App/releases/tag/v1.0.0) and open the extracted folder in MATLAB. If you clone this repository, open the `matlab` folder instead.
 2. Launch `PhuongPhapTinh` from the MATLAB Command Window. Open [`PhuongPhapTinh.mlapp`](matlab/PhuongPhapTinh.mlapp) in App Designer to inspect or edit the interface.
 3. Select a tab and choose **Nạp mẫu** (load example) to see the expected inputs. Edit the values, choose a method, and select **Tính** (calculate) to update the result, plot, and table.
 
