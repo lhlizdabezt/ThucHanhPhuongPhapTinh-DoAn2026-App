@@ -1,0 +1,22 @@
+# MATLAB autosaves and generated output
+*.asv
+*.m~
+*.mex*
+*.mat
+*.log
+slprj/
+codegen/
+
+# Local course and submission material
+Lectures/
+*.pdf
+*.docx
+*.typ
+*.zip
+
+# Local editor and machine files
+.env*
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
