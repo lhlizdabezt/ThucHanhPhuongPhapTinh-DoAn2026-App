@@ -26,6 +26,20 @@ The About tab identifies the project and explains how to begin. The input and ou
 
 ![Integration tab showing the composite quadrature plot and sampled values](assets/integration.png)
 
+## Verify the numerical functions
+
+Run `check_methods` from the `matlab` folder in MATLAB. The [test function](matlab/check_methods.m) covers 84 cases using known solutions. It checks three root-finding cases, 14 interpolation values, four regression coefficient pairs, nine derivatives, and 54 definite integrals.
+
+A simple sign check is to integrate a cubic on the same grid in both directions. The integral of $x^3$ from 0 to 1 is $1/4$. Reversing the samples should give $-1/4$. Both composite Simpson rules must reproduce both values within an absolute tolerance of $10^{-12}$.
+
+### Running the checks with GNU Octave
+
+1. Install Python 3.10 or later and GNU Octave. The test ran with Octave 11.3.0.
+2. From the repository root, run `python check_octave.py`. If needed, pass `--octave` followed by the path to `octave-cli`.
+3. Look for `Passed 84 numerical checks.` A failure stops the run and identifies the failed assertion.
+
+The [Octave adapter](check_octave.py) uses temporary copies. It omits MATLAB argument declarations, adapts method-name comparisons, and reduces arrays to scalars for two validation checks. The tests supply every argument explicitly. They check the numerical functions with valid inputs. MATLAB is still required to test App Designer, its callbacks, and the original input validation.
+
 ## Check a calculation
 
 Run these checks in the MATLAB Command Window with the app's source folder active. The expected values are obtained from an exact root, an interpolating polynomial, a line, an analytical derivative, and the exact integral of a cubic, respectively.
