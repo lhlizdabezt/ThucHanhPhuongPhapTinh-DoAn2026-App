@@ -12,6 +12,8 @@ Lectures/
 *.pdf
 *.docx
 *.typ
+!report/*.typ
+!report/Numerical-Methods-App.pdf
 *.zip
 
 # Local editor and machine files
@@ -20,3 +22,5 @@ Lectures/
 Thumbs.db
 Desktop.ini
 .DS_Store
+__pycache__/
+*.pyc

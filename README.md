@@ -6,7 +6,7 @@ A MATLAB App Designer application for five numerical methods topics. The Vietnam
 
 ## Run the app
 
-1. Extract `CK_LuongHaiLong.zip` from the [v1.0.0 release](https://github.com/lhlizdabezt/ThucHanhPhuongPhapTinh-DoAn2026-App/releases/tag/v1.0.0) and open the extracted folder in MATLAB. If you clone this repository, open the `matlab` folder instead.
+1. Extract `CK_LuongHaiLong.zip` from the [latest release](https://github.com/lhlizdabezt/ThucHanhPhuongPhapTinh-DoAn2026-App/releases/latest) and open the extracted folder in MATLAB. If you clone this repository, open the `matlab` folder instead.
 2. Launch `PhuongPhapTinh` from the MATLAB Command Window. Open [`PhuongPhapTinh.mlapp`](matlab/PhuongPhapTinh.mlapp) in App Designer to inspect or edit the interface.
 3. Select a tab and choose **Nạp mẫu** (load example) to see the expected inputs. Edit the values, choose a method, and select **Tính** (calculate) to update the result, plot, and table.
 
@@ -49,6 +49,38 @@ assert(abs(TichPhan('simpson38', t, t.^3)-0.25) <= 1e-12)
 ```
 
 To check validation in the app, select Simpson's 1/3 rule and enter five subintervals. The app reports that the number of subintervals must be even. Change the count to six and calculate again.
+
+## How grid spacing changes integration error
+
+[Project report](report/Numerical-Methods-App.pdf) · [Report source](report/main.typ) · [Recorded results](report/quadrature.json) · [Independent check](report/check_quadrature.py)
+
+The experiment integrates the exponential function from 0 to 1. All three methods use the same grid and compare their estimates with the exact value *e* − 1. The 66-page public report preserves the original Vietnamese derivations, interface screenshots, and code listings. It omits the grading worksheets and student number.
+
+![Absolute quadrature error for the trapezoidal and two Simpson rules at four grid sizes](report/quadrature.png)
+
+On this smooth function, doubling the subinterval count from 6 to 12, 24, and 48 reduced the trapezoidal error by about a factor of four at each step. Both Simpson rules reduced the error by about a factor of 16 per step. This behavior depends on the smooth integrand and the uniform grid.
+
+1. From a repository checkout, run `python report/check_quadrature.py` with Python 3.10 or newer and Matplotlib. It recomputes the 12 estimates from the composite weights and compares them with the saved MATLAB values.
+2. To repeat the experiment in MATLAB, open the `matlab` folder and run the code below. Each output row lists the subinterval count and the absolute errors for the three rules.
+3. To rebuild the report, install Typst, Times New Roman, and Cambria Math. From the repository root run `typst compile --root . report/main.typ Numerical-Methods-App.pdf`.
+
+```matlab
+for n = [6 12 24 48]
+    x = linspace(0, 1, n+1);
+    methods = ["trapezoid" "simpson13" "simpson38"];
+    values = zeros(1, 3);
+    for k = 1:numel(methods)
+        values(k) = TichPhan(methods(k), x, exp(x));
+    end
+    fprintf('%d  %.8g  %.8g  %.8g\n', n, abs(values - (exp(1)-1)));
+end
+```
+
+## FAQ
+
+**Why use multiples of six?** The two composite Simpson rules require counts divisible by two and three, respectively. Multiples of six let both operate on the same grid.
+
+**Can the app integrate unevenly spaced data?** Use the trapezoidal rule with strictly ordered samples. Both Simpson options require uniform spacing.
 
 ## Source
 

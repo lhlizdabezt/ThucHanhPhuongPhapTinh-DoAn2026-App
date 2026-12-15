@@ -1,0 +1,92 @@
+{
+  "header": [
+    1,
+    2
+  ],
+  "properties": [
+    3,
+    156
+  ],
+  "callbacks": {
+    "InputChanged": {
+      "line": 160,
+      "end": 162
+    },
+    "CalculatePushed": {
+      "line": 164,
+      "end": 166
+    },
+    "SamplePushed": {
+      "line": 168,
+      "end": 170
+    },
+    "WindowResized": {
+      "line": 172,
+      "end": 174
+    },
+    "startupFcn": {
+      "line": 176,
+      "end": 178
+    }
+  },
+  "editable": {
+    "line": 159,
+    "source": [
+      "    methods (Access = private)",
+      "        function InputChanged(app, event)",
+      "            XuLyPhuongPhapTinh(app,\"sua\",string(event.Source.UserData));",
+      "        end",
+      "",
+      "        function CalculatePushed(app, event)",
+      "            XuLyPhuongPhapTinh(app,\"tinh\",string(event.Source.UserData));",
+      "        end",
+      "",
+      "        function SamplePushed(app, event)",
+      "            XuLyPhuongPhapTinh(app,\"mau\",string(event.Source.UserData));",
+      "        end",
+      "",
+      "        function WindowResized(app, event)",
+      "            XuLyPhuongPhapTinh(app,\"resize\",\"\");",
+      "        end",
+      "",
+      "        function startupFcn(app)",
+      "            XuLyPhuongPhapTinh(app,\"startup\",\"\");",
+      "        end",
+      "    end"
+    ]
+  },
+  "create": [
+    182,
+    224
+  ],
+  "tabs": {
+    "Nghiem": [
+      225,
+      521
+    ],
+    "NoiSuy": [
+      522,
+      723
+    ],
+    "HoiQuy": [
+      724,
+      925
+    ],
+    "DaoHam": [
+      926,
+      1207
+    ],
+    "TichPhan": [
+      1208,
+      1468
+    ],
+    "GioiThieu": [
+      1469,
+      1662
+    ]
+  },
+  "lifecycle": [
+    1664,
+    1677
+  ]
+}
